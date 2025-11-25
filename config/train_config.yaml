@@ -1,0 +1,56 @@
+# Training Configuration for NeuralErase Pro
+
+# Data Configuration
+data:
+  train_dir: "data/raw/images/train"
+  val_dir: "data/raw/images/val"
+  test_dir: "data/raw/images/test"
+  mask_dir: "data/raw/masks"
+  image_size: 256
+  num_workers: 4
+  augmentation_prob: 0.8
+  
+  # Mask generation configuration
+  mask_config:
+    mask_type: "irregular"
+    max_vertex: 12
+    max_length: 100
+    max_brush_width: 40
+    min_num_strokes: 1
+    max_num_strokes: 5
+    mask_ratio_range: [0.2, 0.4]
+
+# Training Parameters
+training:
+  batch_size: 16
+  num_epochs: 50
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"
+  save_interval: 5
+  val_interval: 1
+  use_mixed_precision: true
+  gradient_accumulation_steps: 1
+  use_local_discriminator: false
+
+# Optimizer Configuration
+optimizer:
+  generator:
+    type: "adam"
+    lr: 0.0001
+    betas: [0.5, 0.999]
+    weight_decay: 0.0
+  
+  discriminator:
+    type: "adam"
+    lr: 0.0001
+    betas: [0.5, 0.999]
+    weight_decay: 0.0
+
+# Loss Configuration
+loss:
+  l1_weight: 1.0
+  ssim_weight: 0.5
+  perceptual_weight: 0.05
+  style_weight: 25.0
+  tv_weight: 0.01
+  gan_weight: 0.005

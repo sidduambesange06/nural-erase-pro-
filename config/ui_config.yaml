@@ -1,0 +1,101 @@
+# UI Configuration for NeuralErase Pro
+
+# Window Settings
+window:
+  title: "NeuralErase Pro v1.0"
+  width: 1400
+  height: 900
+  min_width: 1024
+  min_height: 768
+
+# Theme
+theme:
+  style: "dark"
+  primary_color: "#2196F3"
+  secondary_color: "#FFC107"
+  background_color: "#1E1E1E"
+  text_color: "#FFFFFF"
+  accent_color: "#4CAF50"
+
+# Canvas
+canvas:
+  default_zoom: 1.0
+  min_zoom: 0.1
+  max_zoom: 10.0
+  zoom_step: 0.1
+  use_opengl: true
+  antialiasing: true
+
+# Tools
+tools:
+  default_tool: "freehand"
+  brush_sizes: [5, 10, 20, 40, 80]
+  default_brush_size: 20
+  brush_opacity_range: [0.0, 1.0]
+  default_opacity: 1.0
+  
+  # Undo/Redo
+  max_history_states: 50
+
+# Masking
+masking:
+  mask_color: [255, 0, 0]  # Red
+  mask_opacity: 0.5
+  edge_smoothing: true
+
+# Visualization
+visualization:
+  default_view: "split"  # "original", "mask", "result", "diff", "split"
+  split_slider_position: 0.5
+  show_fps: true
+  show_gpu_memory: true
+  show_processing_time: true
+
+# Inpainting Modes
+inpainting:
+  default_mode: "balanced"  # "fast", "quality", "balanced"
+  modes:
+    fast:
+      resolution: 256
+      use_post_processing: false
+    balanced:
+      resolution: 384
+      use_post_processing: true
+    quality:
+      resolution: 512
+      use_post_processing: true
+
+# Post-Processing
+post_processing:
+  poisson_blending:
+    enabled: true
+    strength: 0.8
+  edge_smoothing:
+    enabled: true
+    kernel_size: 5
+    sigma: 1.0
+  color_correction:
+    enabled: true
+    method: "histogram_matching"
+
+# Object Detection
+detection:
+  show_bounding_boxes: true
+  show_labels: true
+  show_confidence: true
+  confidence_threshold: 0.5
+  default_classes: ["person", "car", "dog", "cat"]
+
+# Export
+export:
+  default_format: "png"
+  formats: ["png", "jpeg", "psd"]
+  default_quality: 95
+  include_metadata: true
+
+# Performance
+performance:
+  target_fps: 30
+  use_gpu: true
+  batch_size: 1
+  num_threads: 4

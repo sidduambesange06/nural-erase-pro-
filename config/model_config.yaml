@@ -1,0 +1,70 @@
+# Model Architecture Configuration for NeuralErase Pro
+
+# Generator (Partial Convolution U-Net)
+generator:
+  name: "PartialConvUNet"
+  in_channels: 3
+  out_channels: 3
+  
+  # Encoder
+  encoder_channels: [64, 128, 256, 512]
+  encoder_kernel_sizes: [7, 5, 5, 3]
+  encoder_strides: [2, 2, 2, 2]
+  encoder_paddings: [3, 2, 2, 1]
+  
+  # Decoder
+  decoder_channels: [512, 256, 128, 64]
+  decoder_kernel_sizes: [3, 3, 3, 3]
+  
+  # Architecture Features
+  use_attention_gates: true
+  use_instance_norm: true
+  use_dropout: false
+  dropout_rate: 0.5
+  
+  # Output
+  output_activation: "tanh"  # [-1, 1] range
+
+# Discriminators
+global_discriminator:
+  name: "GlobalDiscriminator"
+  in_channels: 3
+  channels: [64, 128, 256, 512, 512]
+  kernel_sizes: [4, 4, 4, 4, 4]
+  strides: [2, 2, 2, 2, 1]
+  use_spectral_norm: true
+  output_size: [30, 30]  # PatchGAN output
+
+local_discriminator:
+  name: "LocalDiscriminator"
+  in_channels: 3
+  channels: [64, 128, 256, 512]
+  kernel_sizes: [4, 4, 4, 4]
+  strides: [2, 2, 2, 2]
+  use_spectral_norm: true
+  output_size: [16, 16]  # PatchGAN output
+
+# Feature Extractor (for Perceptual & Style Loss)
+feature_extractor:
+  name: "PerceptualFeatureExtractor"
+  architecture: "vgg_style"
+  
+  # 5 Convolutional Blocks
+  block1: [3, 64, 64]    # in_channels, out1, out2
+  block2: [64, 128, 128]
+  block3: [128, 256, 256, 256]  # 3 conv layers
+  block4: [256, 512, 512, 512]
+  block5: [512, 512, 512, 512]
+  
+  # Feature extraction points
+  feature_layers: ["relu1_2", "relu2_2", "relu3_3"]
+  
+  # Initialization
+  init_from_scratch: true
+  init_method: "kaiming_normal"
+
+# Weight Initialization
+initialization:
+  generator: "he_normal"  # or "xavier_normal"
+  discriminator: "he_normal"
+  feature_extractor: "kaiming_normal"

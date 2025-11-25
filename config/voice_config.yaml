@@ -1,0 +1,105 @@
+# Voice & NLP Configuration for NeuralErase Pro
+
+# Voice Input
+voice:
+  default_language: "en-US"
+  supported_languages:
+    - "en-US"  # English (US)
+    - "en-GB"  # English (UK)
+    - "es-ES"  # Spanish
+    - "hi-IN"  # Hindi
+    - "fr-FR"  # French
+    - "zh-CN"  # Chinese
+  
+  # Recognition Settings
+  recognition:
+    engine: "google"  # Uses speech_recognition library
+    timeout: 5  # seconds
+    phrase_time_limit: 10  # seconds
+    energy_threshold: 4000
+    dynamic_energy_threshold: true
+    pause_threshold: 0.8
+  
+  # Listening Modes
+  modes:
+    push_to_talk:
+      enabled: true
+      hotkey: "space"
+    continuous:
+      enabled: true
+      silence_duration: 2.0  # seconds before stopping
+
+# Text-to-Speech
+tts:
+  engine: "pyttsx3"
+  rate: 150  # words per minute
+  volume: 0.9  # 0.0 to 1.0
+  voice_id: 0  # 0=male, 1=female (system dependent)
+  
+  # Feedback Messages
+  announce_actions: true
+  announce_detections: true
+  announce_errors: true
+
+# Natural Language Processing
+nlp:
+  # Command Parsing
+  parser:
+    use_fuzzy_matching: true
+    fuzzy_threshold: 60  # 0-100, lower = more lenient
+    confidence_threshold: 0.5
+  
+  # Vocabulary
+  actions: ["remove", "delete", "erase", "mask", "select", "find", "undo", "save"]
+  objects: ["person", "people", "car", "vehicle", "dog", "cat", "tree", "building", "text", "watermark", "logo", "face", "background"]
+  locations: ["left", "right", "top", "bottom", "center", "foreground", "background", "middle", "corner"]
+  colors: ["red", "blue", "green", "yellow", "black", "white", "orange", "purple", "pink", "brown"]
+  
+  # Command Templates
+  templates:
+    - "Remove the {object} on the {location}"
+    - "Delete all {objects} in the {location}"
+    - "Erase the {color} {object}"
+    - "Find {objects}"
+    - "Select the {object} in the {location}"
+
+# Command History
+history:
+  max_commands: 100
+  save_to_file: true
+  history_file: "data/command_history.json"
+  
+  # Auto-complete
+  autocomplete:
+    enabled: true
+    max_suggestions: 5
+    min_chars: 2
+
+# Object Matching
+object_matching:
+  # Spatial Filtering
+  spatial:
+    left_threshold: 0.33  # x < width * threshold
+    right_threshold: 0.67  # x > width * threshold
+    top_threshold: 0.33
+    bottom_threshold: 0.67
+  
+  # Color Filtering (HSV ranges)
+  color_ranges:
+    red: [[0, 100, 100], [10, 255, 255]]
+    blue: [[100, 100, 100], [130, 255, 255]]
+    green: [[40, 100, 100], [80, 255, 255]]
+    yellow: [[20, 100, 100], [40, 255, 255]]
+    black: [[0, 0, 0], [180, 255, 50]]
+    white: [[0, 0, 200], [180, 30, 255]]
+  
+  # Matching Thresholds
+  color_dominance_threshold: 0.3  # 30% of region must be target color
+  confidence_threshold: 0.5
+
+# Waveform Visualization
+waveform:
+  enabled: true
+  update_interval: 50  # milliseconds
+  display_duration: 2.0  # seconds
+  color: "#4CAF50"
